@@ -1,0 +1,7 @@
+{
+  "architecture": "dfine",
+  "format_version": 1,
+  "image_size": 640,
+  "model_type": "d_fine",
+  "source": "ustc-community/dfine-medium-obj365"
+}

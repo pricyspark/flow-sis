@@ -1,0 +1,7 @@
+{
+  "architecture": "dfine",
+  "format_version": 1,
+  "image_size": 640,
+  "model_type": "d_fine",
+  "source": "outputs/detectors/dfine-tool-class-20epochs/checkpoint-001170"
+}
