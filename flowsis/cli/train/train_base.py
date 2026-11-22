@@ -165,8 +165,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--use-photometric-augment", action=argparse.BooleanOptionalAction, default=True
     )
-    parser.add_argument("--rotation-min-degrees", type=float, default=0.0)
-    parser.add_argument("--rotation-max-degrees", type=float, default=45.0)
+    parser.add_argument("--rotation-min-degrees", type=float, default=-22.5)
+    parser.add_argument("--rotation-max-degrees", type=float, default=22.5)
     return parser.parse_args()
 
 
