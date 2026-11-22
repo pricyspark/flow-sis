@@ -94,8 +94,12 @@ def _base_sequence(
     train_head: bool,
 ) -> Any:
     batch_size, length = frames.shape[:2]
-    raw_frames = [frame for frame in frames.flatten(0, 1)]
-    inputs = base.detector.preprocess(raw_frames, device_preprocess=True)
+    # Clips/flow use RGB floats in [0,1]; the detector expects raw [0,255] pixels.
+    # Allocate a separate uint8 batch so preprocessing cannot alter flow inputs.
+    detector_frames = (
+        frames.flatten(0, 1).mul(255.0).round().clamp_(0, 255).to(torch.uint8)
+    )
+    inputs = base.detector.preprocess(detector_frames, device_preprocess=True)
     pixels = cast(torch.Tensor, inputs["pixel_values"]).to(base.device)
     pixel_mask = inputs.get("pixel_mask")
     pixel_mask = (
@@ -512,6 +516,7 @@ def main() -> None:
         checkpoint = {
             "format_version": TEMPORAL_CHECKPOINT_VERSION,
             "architecture": "residual_temporal_refiner",
+            "training_preprocessing": "unit_rgb_to_uint8_detector_v1",
             "state_dict": temporal.state_dict(),
             "config": {
                 "channels": temporal.channels,
